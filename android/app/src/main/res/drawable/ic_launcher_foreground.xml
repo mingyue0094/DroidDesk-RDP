@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 显示器外框 -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M30,34 h48 a5,5 0 0 1 5,5 v26 a5,5 0 0 1 -5,5 h-48 a5,5 0 0 1 -5,-5 v-26 a5,5 0 0 1 5,-5 z" />
+    <!-- 屏幕内容（与背景同色形成内屏） -->
+    <path android:fillColor="#FF0B63C5" android:pathData="M30,38 h48 v26 h-48 z" />
+    <!-- 屏幕里的两行"文字" -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M35,43 h20 a1.5,1.5 0 0 1 0,3 h-20 a1.5,1.5 0 0 1 0,-3 z" />
+    <path android:fillColor="#FFB8DBFF" android:pathData="M35,50 h32 a1.5,1.5 0 0 1 0,3 h-32 a1.5,1.5 0 0 1 0,-3 z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M35,57 h26 a1.5,1.5 0 0 1 0,3 h-26 a1.5,1.5 0 0 1 0,-3 z" />
+    <!-- 支架与底座 -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M50,70 h8 v5 h-8 z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M40,75 h28 a2,2 0 0 1 2,2 v1 a2,2 0 0 1 -2,2 h-28 a2,2 0 0 1 -2,-2 v-1 a2,2 0 0 1 2,-2 z" />
+    <!-- 在线状态圆点 -->
+    <path android:fillColor="#FFFFC53D" android:pathData="M83,32 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+</vector>

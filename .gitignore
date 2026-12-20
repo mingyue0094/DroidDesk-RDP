@@ -1,0 +1,23 @@
+# Gradle / Android build outputs
+.gradle/
+build/
+app/build/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+local.properties
+*.iml
+.idea/
+.externalNativeBuild/
+.cxx/
+
+# Exception: keep the released APK so users can download it straight from the repo / Releases
+!release/*.apk
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.log

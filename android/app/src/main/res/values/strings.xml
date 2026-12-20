@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">远程桌面</string>
+    <string name="app_subtitle">Windows 自带远程桌面 · RDP 客户端</string>
+    <string name="add_pc">添加电脑</string>
+    <string name="edit_pc">编辑电脑</string>
+    <string name="settings">设置</string>
+    <string name="help">使用帮助</string>
+    <string name="back">返回</string>
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+    <string name="delete">删除</string>
+    <string name="connect">连接</string>
+    <string name="retry">重试</string>
+    <string name="disconnect">断开连接</string>
+    <string name="close">关闭</string>
+</resources>
