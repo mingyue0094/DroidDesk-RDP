@@ -355,7 +355,29 @@ class SessionActivity : AppCompatActivity(),
         }, "rdp-release").start()
     }
 
+    /**
+     * 结束远程输入状态，避免会话关闭时修饰键仍保持按下，
+     * 同时关闭并重建 Android IME 输入连接。
+     */
+    private fun resetInputState() {
+        try {
+            kbMapper.clearlAllModifiers()
+        } catch (t: Throwable) {
+            Log.w(TAG, "clear keyboard modifiers failed", t)
+        }
+        try {
+            val imm = getSystemService(InputMethodManager::class.java)
+            imm?.hideSoftInputFromWindow(binding.imeInput.windowToken, 0)
+            imm?.restartInput(binding.imeInput)
+            binding.imeInput.clearFocus()
+        } catch (t: Throwable) {
+            Log.w(TAG, "reset IME input connection failed", t)
+        }
+        imeVisible = false
+    }
+
     private fun disconnectAndFinish() {
+        if (!disconnectRequested) resetInputState()
         disconnectRequested = true
         val inst = instance
         if (inst != 0L && (phase == Phase.CONNECTED || phase == Phase.CONNECTING)) {
@@ -1171,6 +1193,8 @@ class SessionActivity : AppCompatActivity(),
     }
 
     override fun onDestroy() {
+        // 覆盖系统回收 Activity、异常退出等非按钮退出路径。
+        resetInputState()
         statsRunning = false
         mainHandler.removeCallbacksAndMessages(null)
         certLatch?.let { latch ->
