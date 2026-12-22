@@ -449,9 +449,10 @@ class SessionActivity : AppCompatActivity(),
 
     private fun syncDesktopWithOrientation(force: Boolean, notifyUser: Boolean = false) {
         if (phase != Phase.CONNECTED || instance == 0L) return
-        // 固定竖屏/横屏时，手机旋转不得改变远程桌面分辨率；仅自动模式跟随手机。
+        // 固定方向模式不执行任何旋转触发的远程分辨率调整。
+        // 该模式同时不会在 RdpArgs 中启用 /disp，避免另一条动态改尺寸路径。
         if (profile.orientation != "auto") return
-        
+
         val (sw, sh) = phoneSize()
         val (w, h) = RdpArgs.resolveDesktopSize(profile, sw, sh)
         if (!force) {
@@ -1160,11 +1161,13 @@ class SessionActivity : AppCompatActivity(),
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        // 会话页处理横竖屏切换不重建；布局尺寸变化后按新方向适配桌面，并在工具栏/按键条高度变化后刷新可见区域
+        // 固定方向模式由 requestedOrientation 锁定，不响应旋转尺寸变化。
+        // 自动模式才在方向变化后更新远程桌面分辨率。
         binding.root.post { updateSurfaceInsets() }
         binding.root.postDelayed({ updateSurfaceInsets() }, 200)
-        // 等窗口度量更新到新方向后再请求电脑改分辨率（自动/固定分辨率均适用）
-        binding.root.postDelayed({ syncDesktopWithOrientation(force = false) }, 350)
+        if (profile.orientation == "auto") {
+            binding.root.postDelayed({ syncDesktopWithOrientation(force = false) }, 350)
+        }
     }
 
     override fun onDestroy() {
