@@ -20,7 +20,7 @@ class AddEditActivity : AppCompatActivity() {
     private var resValue = "fit"
     private var orientationValue = "auto"
     private var qualityValue = "balanced"
-    private var audioEnabled = true
+    private var audioEnabled = false
     private var suppressToggle = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
