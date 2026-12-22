@@ -26,6 +26,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -89,6 +90,18 @@ class SessionActivity : AppCompatActivity(),
     private var imeVisible = false
     private var barsVisible = true
 
+    private var taskRemovalReceiverRegistered = false
+
+    /**
+     * 最近任务卡片被划掉时，由 TaskRemovalService 通知当前会话主动清理。
+     */
+    private val taskRemovedReceiver = object : android.content.BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            Log.i(TAG, "app task removed; disconnecting RDP session")
+            disconnectAndFinish()
+        }
+    }
+
     /** 最近一次向电脑申请（或电脑实际生效）的桌面分辨率，用于旋转时避免重复请求。 */
     private var requestedW = 0
     private var requestedH = 0
@@ -126,6 +139,15 @@ class SessionActivity : AppCompatActivity(),
             return
         }
         profile = p
+
+        ContextCompat.registerReceiver(
+            this,
+            taskRemovedReceiver,
+            android.content.IntentFilter(SessionTaskRemovalService.ACTION_TASK_REMOVED),
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
+        taskRemovalReceiverRegistered = true
+        startService(Intent(this, SessionTaskRemovalService::class.java))
 
         // 固定方向模式同时锁定 Android 会话页面方向，避免手机旋转导致远程桌面视口跟着旋转。
         requestedOrientation = when (profile.orientation) {
@@ -400,6 +422,7 @@ class SessionActivity : AppCompatActivity(),
 
     private fun finishQuietly() {
         if (isFinishing || isDestroyed) return
+        stopService(Intent(this, SessionTaskRemovalService::class.java))
         finish()
         @Suppress("DEPRECATION")
         overridePendingTransition(0, 0)
@@ -1195,6 +1218,14 @@ class SessionActivity : AppCompatActivity(),
     override fun onDestroy() {
         // 覆盖系统回收 Activity、异常退出等非按钮退出路径。
         resetInputState()
+        if (taskRemovalReceiverRegistered) {
+            try {
+                unregisterReceiver(taskRemovedReceiver)
+            } catch (t: Throwable) {
+                Log.w(TAG, "unregister task removal receiver failed", t)
+            }
+            taskRemovalReceiverRegistered = false
+        }
         statsRunning = false
         mainHandler.removeCallbacksAndMessages(null)
         certLatch?.let { latch ->
