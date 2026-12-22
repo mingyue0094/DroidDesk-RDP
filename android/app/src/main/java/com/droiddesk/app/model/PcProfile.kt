@@ -20,7 +20,7 @@ data class PcProfile(
     var fingerprint: String = "",
     var lastConnected: Long = 0L,
     /** 是否将远程电脑声音播放到手机，默认开启。 */
-    var audioEnabled: Boolean = true
+    var audioEnabled: Boolean = false
 ) {
     fun toJson(): JSONObject = JSONObject().apply {
         put("id", id)
@@ -56,7 +56,7 @@ data class PcProfile(
             quality = o.optString("quality", "balanced").let { if (it in QUALITIES) it else "balanced" },
             fingerprint = o.optString("fingerprint"),
             lastConnected = o.optLong("lastConnected", 0L),
-            audioEnabled = o.optBoolean("audioEnabled", true)
+            audioEnabled = o.optBoolean("audioEnabled", false)
         )
     }
 }
