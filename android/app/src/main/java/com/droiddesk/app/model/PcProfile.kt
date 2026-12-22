@@ -18,7 +18,9 @@ data class PcProfile(
     var quality: String = "balanced",
     /** 首次连接时固定下来的服务器证书 SHA-256 指纹（十六进制，小写，无冒号）。 */
     var fingerprint: String = "",
-    var lastConnected: Long = 0L
+    var lastConnected: Long = 0L,
+    /** 是否将远程电脑声音播放到手机，默认开启。 */
+    var audioEnabled: Boolean = true
 ) {
     fun toJson(): JSONObject = JSONObject().apply {
         put("id", id)
@@ -33,6 +35,7 @@ data class PcProfile(
         put("quality", quality)
         put("fingerprint", fingerprint)
         put("lastConnected", lastConnected)
+        put("audioEnabled", audioEnabled)
     }
 
     companion object {
@@ -52,7 +55,8 @@ data class PcProfile(
             orientation = o.optString("orientation", "auto").let { if (it in ORIENTATIONS) it else "auto" },
             quality = o.optString("quality", "balanced").let { if (it in QUALITIES) it else "balanced" },
             fingerprint = o.optString("fingerprint"),
-            lastConnected = o.optLong("lastConnected", 0L)
+            lastConnected = o.optLong("lastConnected", 0L),
+            audioEnabled = o.optBoolean("audioEnabled", true)
         )
     }
 }
