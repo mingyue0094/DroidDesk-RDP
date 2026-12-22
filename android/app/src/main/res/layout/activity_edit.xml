@@ -322,7 +322,7 @@
                         android:id="@+id/switchAudio"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:checked="true"
+                        android:checked="false"
                         android:contentDescription="启用远程声音" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
