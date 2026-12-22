@@ -92,7 +92,9 @@ object RdpArgs {
         }
 
         if (clipboard) args.add("+clipboard")
-        args.add("/disp")
+        // 只有自动方向模式启用 Display Control；固定方向模式不开放动态显示通道，
+        // 避免服务端/手机旋转通过 /disp 改写已固定的远程桌面尺寸。
+        if (profile.orientation == "auto") args.add("/disp")
         args.add("/kbd:unicode:on")
         args.add("/log-level:" + logLevel)
         return args.toTypedArray()
