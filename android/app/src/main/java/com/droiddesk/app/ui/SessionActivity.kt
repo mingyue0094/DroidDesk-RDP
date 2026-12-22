@@ -127,6 +127,13 @@ class SessionActivity : AppCompatActivity(),
         }
         profile = p
 
+        // 固定方向模式同时锁定 Android 会话页面方向，避免手机旋转导致远程桌面视口跟着旋转。
+        requestedOrientation = when (profile.orientation) {
+            "portrait" -> android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+            "landscape" -> android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+            else -> android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR
+        }
+
         setupWindow()
         setupUi()
         setupInsets()
