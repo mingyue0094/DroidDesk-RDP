@@ -20,6 +20,7 @@ class AddEditActivity : AppCompatActivity() {
     private var resValue = "fit"
     private var orientationValue = "auto"
     private var qualityValue = "balanced"
+    private var audioEnabled = true
     private var suppressToggle = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,6 +44,7 @@ class AddEditActivity : AppCompatActivity() {
             resValue = p.resolution
             orientationValue = p.orientation
             qualityValue = p.quality
+            audioEnabled = p.audioEnabled
             binding.btnDelete.visibility = android.view.View.VISIBLE
         } else {
             binding.toolbar.title = getString(R.string.add_pc)
@@ -57,6 +59,7 @@ class AddEditActivity : AppCompatActivity() {
         applyResSelection(resValue)
         applyOrientationSelection(orientationValue)
         applyQualitySelection(qualityValue)
+        binding.switchAudio.isChecked = audioEnabled
         suppressToggle = false
 
         binding.toggleRes.addOnButtonCheckedListener { _, checkedId, isChecked ->
@@ -200,6 +203,7 @@ class AddEditActivity : AppCompatActivity() {
             resolution = resValue,
             orientation = orientationValue,
             quality = qualityValue,
+            audioEnabled = binding.switchAudio.isChecked,
             fingerprint = old?.fingerprint ?: "",
             lastConnected = old?.lastConnected ?: 0L
         )
