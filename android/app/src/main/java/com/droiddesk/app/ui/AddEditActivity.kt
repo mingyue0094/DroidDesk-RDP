@@ -59,7 +59,7 @@ class AddEditActivity : AppCompatActivity() {
         applyResSelection(resValue)
         applyOrientationSelection(orientationValue)
         applyQualitySelection(qualityValue)
-        binding.switchAudio.isChecked = audioEnabled
+        applyAudioSelection(audioEnabled)
         suppressToggle = false
 
         binding.toggleRes.addOnButtonCheckedListener { _, checkedId, isChecked ->
@@ -92,6 +92,10 @@ class AddEditActivity : AppCompatActivity() {
                 else -> "auto"
             }
             updateResolutionLabels()
+        }
+        binding.toggleAudio.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            audioEnabled = checkedId == R.id.btnAudioOn
         }
         binding.toggleQuality.addOnButtonCheckedListener { _, checkedId, isChecked ->
             if (!isChecked) return@addOnButtonCheckedListener
@@ -130,6 +134,12 @@ class AddEditActivity : AppCompatActivity() {
         binding.btnRes720.text = if (portrait) "720×1280" else "1280×720"
         binding.btnRes900.text = if (portrait) "900×1600" else "1600×900"
         binding.btnRes1080.text = if (portrait) "1080×1920" else "1920×1080"
+    }
+
+    private fun applyAudioSelection(enabled: Boolean) {
+        binding.toggleAudio.check(
+            if (enabled) R.id.btnAudioOn else R.id.btnAudioOff
+        )
     }
 
     private fun applyQualitySelection(q: String) {
@@ -203,7 +213,7 @@ class AddEditActivity : AppCompatActivity() {
             resolution = resValue,
             orientation = orientationValue,
             quality = qualityValue,
-            audioEnabled = binding.switchAudio.isChecked,
+            audioEnabled = audioEnabled,
             fingerprint = old?.fingerprint ?: "",
             lastConnected = old?.lastConnected ?: 0L
         )
