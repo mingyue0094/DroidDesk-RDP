@@ -1154,10 +1154,8 @@ class SessionActivity : AppCompatActivity(),
         // 会话页处理横竖屏切换不重建；布局尺寸变化后按新方向适配桌面，并在工具栏/按键条高度变化后刷新可见区域
         binding.root.post { updateSurfaceInsets() }
         binding.root.postDelayed({ updateSurfaceInsets() }, 200)
-        if (true) {
-            // 等窗口度量更新到新方向后再请求电脑改分辨率
-            binding.root.postDelayed({ syncDesktopWithOrientation(force = false) }, 350)
-        }
+        // 等窗口度量更新到新方向后再请求电脑改分辨率（自动/固定分辨率均适用）
+        binding.root.postDelayed({ syncDesktopWithOrientation(force = false) }, 350)
     }
 
     override fun onDestroy() {
