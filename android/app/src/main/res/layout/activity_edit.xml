@@ -245,7 +245,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnOrientationAuto"
-                    style="@style/Widget.DroidDesk.SegmentButton"
+                    style="@style/Widget.DroidDesk.SegmentButton.Borderless"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -253,7 +253,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnOrientationPortrait"
-                    style="@style/Widget.DroidDesk.SegmentButton"
+                    style="@style/Widget.DroidDesk.SegmentButton.Borderless"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -261,7 +261,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnOrientationLandscape"
-                    style="@style/Widget.DroidDesk.SegmentButton"
+                    style="@style/Widget.DroidDesk.SegmentButton.Borderless"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -297,7 +297,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAudioOff"
-                    style="@style/Widget.DroidDesk.SegmentButton"
+                    style="@style/Widget.DroidDesk.SegmentButton.Borderless"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -305,7 +305,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAudioOn"
-                    style="@style/Widget.DroidDesk.SegmentButton"
+                    style="@style/Widget.DroidDesk.SegmentButton.Borderless"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
