@@ -39,19 +39,6 @@ object RdpArgs {
                 if (w >= h) w to h else h to w
             }
         }
-        val sw = max(phoneW, 1)
-        val sh = max(phoneH, 1)
-        val longSide = max(sw, sh)
-        val scale = if (longSide > 1920) 1920f / longSide else 1f
-        var w = (sw * scale).roundToInt() / 2 * 2
-        var h = (sh * scale).roundToInt() / 2 * 2
-        // Windows 桌面最小 800x600；极端窄屏时按比例补足短边
-        if (min(w, h) < 600) {
-            val k = 600f / min(w, h)
-            w = ((w * k).roundToInt() / 2 * 2).coerceAtMost(2560)
-            h = ((h * k).roundToInt() / 2 * 2).coerceAtMost(2560)
-        }
-        return w.coerceAtLeast(800) to h.coerceAtLeast(600)
     }
 
     fun build(profile: PcProfile, phoneW: Int, phoneH: Int, clipboard: Boolean, logLevel: String = "WARN"): Array<String> {
