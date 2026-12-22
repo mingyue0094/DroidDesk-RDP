@@ -1,7 +1,7 @@
 name: Android Release APK
 
 permissions:
-  contents: write
+  contents: read
 
 on:
   push:
@@ -65,19 +65,10 @@ jobs:
           APK="android/app/build/outputs/apk/release/app-release.apk"
           "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose "$APK"
 
-      - name: Upload Release APK artifact
+      - name: Upload Release APK
         uses: actions/upload-artifact@v4
         with:
           name: DroidDesk-RDP-${{ github.ref_name }}-release
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('dev-{0}', github.run_number) }}
-          name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('DroidDesk-RDP dev build #{0}', github.run_number) }}
-          prerelease: ${{ github.ref == 'refs/heads/dev' }}
-          generate_release_notes: true
-          files: android/app/build/outputs/apk/release/app-release.apk
