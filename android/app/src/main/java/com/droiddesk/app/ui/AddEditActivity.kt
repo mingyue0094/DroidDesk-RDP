@@ -88,6 +88,7 @@ class AddEditActivity : AppCompatActivity() {
                 R.id.btnOrientationLandscape -> "landscape"
                 else -> "auto"
             }
+            updateResolutionLabels()
         }
         binding.toggleQuality.addOnButtonCheckedListener { _, checkedId, isChecked ->
             if (!isChecked) return@addOnButtonCheckedListener
@@ -100,6 +101,7 @@ class AddEditActivity : AppCompatActivity() {
     }
 
     private fun applyResSelection(res: String) {
+        updateResolutionLabels()
         when (res) {
             "1280x720" -> binding.toggleRes.check(R.id.btnRes720)
             "1600x900" -> binding.toggleRes2.check(R.id.btnRes900)
@@ -114,6 +116,17 @@ class AddEditActivity : AppCompatActivity() {
             "landscape" -> R.id.btnOrientationLandscape
             else -> R.id.btnOrientationAuto
         })
+    }
+
+    /**
+     * 固定分辨率选项按当前方向显示最终宽高，避免竖屏仍显示横屏尺寸。
+     * 实际连接参数仍由 RdpArgs.resolveDesktopSize 统一计算。
+     */
+    private fun updateResolutionLabels() {
+        val portrait = orientationValue == "portrait"
+        binding.btnRes720.text = if (portrait) "720×1280" else "1280×720"
+        binding.btnRes900.text = if (portrait) "900×1600" else "1600×900"
+        binding.btnRes1080.text = if (portrait) "1080×1920" else "1920×1080"
     }
 
     private fun applyQualitySelection(q: String) {
