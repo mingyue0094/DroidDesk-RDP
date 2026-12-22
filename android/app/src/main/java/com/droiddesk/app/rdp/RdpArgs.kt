@@ -33,7 +33,11 @@ object RdpArgs {
         return when (profile.orientation) {
             "portrait" -> if (w < h) w to h else h to w
             "landscape" -> if (w >= h) w to h else h to w
-            else -> size
+            else -> if (phoneW < phoneH) {
+                if (w <= h) w to h else h to w
+            } else {
+                if (w >= h) w to h else h to w
+            }
         }
         val sw = max(phoneW, 1)
         val sh = max(phoneH, 1)
