@@ -13,6 +13,7 @@ data class PcProfile(
     var domain: String = "",
     /** fit（跟随手机屏幕）| 1280x720 | 1600x900 | 1920x1080 */
     var resolution: String = "fit",
+    var orientation: String = "auto",
     /** hd（高清/局域网）| balanced（均衡）| saver（省流） */
     var quality: String = "balanced",
     /** 首次连接时固定下来的服务器证书 SHA-256 指纹（十六进制，小写，无冒号）。 */
@@ -28,6 +29,7 @@ data class PcProfile(
         put("password", password)
         put("domain", domain)
         put("resolution", resolution)
+        put("orientation", orientation)
         put("quality", quality)
         put("fingerprint", fingerprint)
         put("lastConnected", lastConnected)
@@ -35,6 +37,7 @@ data class PcProfile(
 
     companion object {
         val RESOLUTIONS = listOf("fit", "1280x720", "1600x900", "1920x1080")
+        val ORIENTATIONS = listOf("auto", "portrait", "landscape")
         val QUALITIES = listOf("saver", "balanced", "hd")
 
         fun fromJson(o: JSONObject): PcProfile = PcProfile(
@@ -46,6 +49,7 @@ data class PcProfile(
             password = o.optString("password"),
             domain = o.optString("domain"),
             resolution = o.optString("resolution", "fit").let { if (it in RESOLUTIONS) it else "fit" },
+            orientation = o.optString("orientation", "auto").let { if (it in ORIENTATIONS) it else "auto" },
             quality = o.optString("quality", "balanced").let { if (it in QUALITIES) it else "balanced" },
             fingerprint = o.optString("fingerprint"),
             lastConnected = o.optLong("lastConnected", 0L)
