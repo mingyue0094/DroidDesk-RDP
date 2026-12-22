@@ -18,6 +18,7 @@ class AddEditActivity : AppCompatActivity() {
     private lateinit var binding: ActivityEditBinding
     private var existing: PcProfile? = null
     private var resValue = "fit"
+    private var orientationValue = "auto"
     private var qualityValue = "balanced"
     private var suppressToggle = false
 
@@ -40,6 +41,7 @@ class AddEditActivity : AppCompatActivity() {
             binding.etPass.setText(p.password)
             binding.etDomain.setText(p.domain)
             resValue = p.resolution
+            orientationValue = p.orientation
             qualityValue = p.quality
             binding.btnDelete.visibility = android.view.View.VISIBLE
         } else {
@@ -53,6 +55,7 @@ class AddEditActivity : AppCompatActivity() {
 
         suppressToggle = true
         applyResSelection(resValue)
+        applyOrientationSelection(orientationValue)
         applyQualitySelection(qualityValue)
         suppressToggle = false
 
@@ -78,6 +81,14 @@ class AddEditActivity : AppCompatActivity() {
             binding.toggleRes.clearChecked()
             suppressToggle = false
         }
+        binding.toggleOrientation.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            orientationValue = when (checkedId) {
+                R.id.btnOrientationPortrait -> "portrait"
+                R.id.btnOrientationLandscape -> "landscape"
+                else -> "auto"
+            }
+        }
         binding.toggleQuality.addOnButtonCheckedListener { _, checkedId, isChecked ->
             if (!isChecked) return@addOnButtonCheckedListener
             qualityValue = when (checkedId) {
@@ -95,6 +106,14 @@ class AddEditActivity : AppCompatActivity() {
             "1920x1080" -> binding.toggleRes2.check(R.id.btnRes1080)
             else -> binding.toggleRes.check(R.id.btnResFit)
         }
+    }
+
+    private fun applyOrientationSelection(value: String) {
+        binding.toggleOrientation.check(when (value) {
+            "portrait" -> R.id.btnOrientationPortrait
+            "landscape" -> R.id.btnOrientationLandscape
+            else -> R.id.btnOrientationAuto
+        })
     }
 
     private fun applyQualitySelection(q: String) {
@@ -166,6 +185,7 @@ class AddEditActivity : AppCompatActivity() {
             password = pass,
             domain = domain,
             resolution = resValue,
+            orientation = orientationValue,
             quality = qualityValue,
             fingerprint = old?.fingerprint ?: "",
             lastConnected = old?.lastConnected ?: 0L
