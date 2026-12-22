@@ -442,6 +442,8 @@ class SessionActivity : AppCompatActivity(),
 
     private fun syncDesktopWithOrientation(force: Boolean, notifyUser: Boolean = false) {
         if (phase != Phase.CONNECTED || instance == 0L) return
+        // 固定竖屏/横屏时，手机旋转不得改变远程桌面分辨率；仅自动模式跟随手机。
+        if (profile.orientation != "auto") return
         
         val (sw, sh) = phoneSize()
         val (w, h) = RdpArgs.resolveDesktopSize(profile, sw, sh)
